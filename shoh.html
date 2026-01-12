@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Smash1 Burger | Premium</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+  --bg:#0d0d0d;
+  --card:#1a1a1a;
+  --yellow:#f7c600;
+  --muted:#9a9a9a;
+}
+*{box-sizing:border-box;font-family:system-ui,Arial}
+body{margin:0;background:var(--bg);color:#fff}
+
+/* HEADER */
+header{
+  text-align:center;
+  padding:26px;
+  background:radial-gradient(circle at top,#1a1a1a,#000 70%);
+}
+header h1{margin:0;color:var(--yellow)}
+header p{margin-top:6px;color:var(--muted)}
+
+.container{max-width:560px;margin:auto;padding:18px}
+.section{margin-top:28px}
+.section h2{color:var(--yellow);margin-bottom:14px}
+
+/* MENU */
+.menu-card{
+  background:linear-gradient(180deg,#1c1c1c,#141414);
+  border-radius:18px;
+  padding:12px;
+  display:flex;
+  gap:12px;
+  margin-bottom:14px;
+}
+.menu-img{
+  width:90px;height:90px;border-radius:14px;object-fit:cover;
+}
+.menu-info{flex:1}
+.menu-info h3{margin:0;font-size:1rem}
+.price{float:right;color:var(--yellow);font-weight:700}
+.menu-info p{margin:6px 0;font-size:.85rem;color:var(--muted)}
+
+select,input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:none;
+  background:#111;
+  color:#fff;
+  margin-top:10px;
+}
+
+/* QTY */
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{
+  width:32px;height:32px;
+  border:none;border-radius:8px;
+  font-size:18px;background:#000;color:#fff;
+}
+.qty span{width:36px;text-align:center;font-weight:700}
+
+/* TOTAL */
+.total{
+  background:#111;
+  padding:16px;
+  border-radius:16px;
+  text-align:center;
+  font-size:1.2rem;
+  font-weight:700;
+}
+
+/* BUTTONS */
+.btn{
+  width:100%;
+  padding:14px;
+  border:none;
+  border-radius:14px;
+  font-weight:800;
+  margin-top:12px;
+}
+.btn.primary{background:var(--yellow);color:#000}
+.btn.secondary{background:#222;color:#fff}
+.btn.pay{background:#28a745;color:#fff}
+
+footer{text-align:center;padding:18px;font-size:.85rem;color:#777}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🍔 Smash1 Burger</h1>
+<p>Premium buyurtma menyusi</p>
+</header>
+
+<div class="container">
+
+<div class="section">
+<h2>📋 Menyu</h2>
+
+<!-- CHEESEBURGER -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1550547660-d9450f859349">
+<div class="menu-info">
+<h3>🍔 Cheeseburger <span class="price" id="price-chiz">30 000</span></h3>
+<select onchange="setPrice('chiz',this.value)">
+<option value="30000">Oddiy</option>
+<option value="35000">Double</option>
+</select>
+<p>Mol go‘shti, pishloq</p>
+<div class="qty">
+<button onclick="q('chiz',-1)">−</button>
+<span id="chiz">0</span>
+<button onclick="q('chiz',1)">+</button>
+</div>
+</div>
+</div>
+
+<!-- HOTDOG -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1619740455993-9c7d6b98c6a3">
+<div class="menu-info">
+<h3>🌭 Hot-dog <span class="price" id="price-hotdog">25 000</span></h3>
+<select onchange="setPrice('hotdog',this.value)">
+<option value="25000">Oddiy</option>
+<option value="30000">Max</option>
+</select>
+<p>Sosiska, sous</p>
+<div class="qty">
+<button onclick="q('hotdog',-1)">−</button>
+<span id="hotdog">0</span>
+<button onclick="q('hotdog',1)">+</button>
+</div>
+</div>
+</div>
+
+<!-- PIZZA -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1548365328-9f547fb09543">
+<div class="menu-info">
+<h3>🍕 Pizza <span class="price" id="price-pizza">65 000</span></h3>
+<select onchange="setPrice('pizza',this.value)">
+<option value="65000">Pepperoni</option>
+<option value="70000">Margarita</option>
+</select>
+<p>Pishloq, kolbasa</p>
+<div class="qty">
+<button onclick="q('pizza',-1)">−</button>
+<span id="pizza">0</span>
+<button onclick="q('pizza',1)">+</button>
+</div>
+</div>
+</div>
+
+<!-- SUSHI -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1553621042-f6e147245754">
+<div class="menu-info">
+<h3>🍣 Sushi <span class="price" id="price-sushi">45 000</span></h3>
+<select onchange="setPrice('sushi',this.value)">
+<option value="45000">California</option>
+<option value="50000">Philadelphia</option>
+</select>
+<p>Losos, guruch</p>
+<div class="qty">
+<button onclick="q('sushi',-1)">−</button>
+<span id="sushi">0</span>
+<button onclick="q('sushi',1)">+</button>
+</div>
+</div>
+</div>
+<!-- LAVASH -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1604908554164-6b2f43c4f6fa">
+<div class="menu-info">
+<h3>🌯 Lavash <span class="price" id="price-lavash">32 000</span></h3>
+<select onchange="setPrice('lavash',this.value)">
+<option value="32000">Oddiy</option>
+<option value="36000">Pishloqli</option>
+</select>
+<p>Tovuq/mol go‘shti, sabzavot</p>
+<div class="qty">
+<button onclick="q('lavash',-1)">−</button>
+<span id="lavash">0</span>
+<button onclick="q('lavash',1)">+</button>
+</div>
+</div>
+</div>
+
+<!-- MOJITO -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1622484212850-eb596b4f8c8d">
+<div class="menu-info">
+<h3>🍹 Mojito <span class="price" id="price-mojito">18 000</span></h3>
+<select onchange="setPrice('mojito',this.value)">
+<option value="18000">Oddiy</option>
+<option value="20000">Qulupnayli</option>
+</select>
+<p>Yalpiz, limon</p>
+<div class="qty">
+<button onclick="q('mojito',-1)">−</button>
+<span id="mojito">0</span>
+<button onclick="q('mojito',1)">+</button>
+</div>
+</div>
+</div>
+
+<!-- COLA / FANTA -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1622483767028-3f66f32aef97">
+<div class="menu-info">
+<h3>🥤 Cola / Fanta <span class="price" id="price-cola">10 000</span></h3>
+<select onchange="setPrice('cola',this.value)">
+<option value="10000">0.5L</option>
+<option value="14000">1L</option>
+</select>
+<p>Gazlangan ichimlik</p>
+<div class="qty">
+<button onclick="q('cola',-1)">−</button>
+<span id="cola">0</span>
+<button onclick="q('cola',1)">+</button>
+</div>
+</div>
+</div>
+
+<!-- VAFLI -->
+<div class="menu-card">
+<img class="menu-img" src="https://images.unsplash.com/photo-1587731340371-23d8b27f97a4">
+<div class="menu-info">
+<h3>🧇 Vafli <span class="price" id="price-vafli">22 000</span></h3>
+<select onchange="setPrice('vafli',this.value)">
+<option value="22000">Shokoladli</option>
+<option value="24000">Mevali</option>
+</select>
+<p>Vafli, shokolad</p>
+<div class="qty">
+<button onclick="q('vafli',-1)">−</button>
+<span id="vafli">0</span>
+<button onclick="q('vafli',1)">+</button>
+</div>
+</div>
+</div>
+
+</div>
+
+<div class="section">
+<h2>💰 Jami</h2>
+<div class="total"><span id="total">0</span> so‘m</div>
+</div>
+
+<div class="section">
+<h2>💳 To‘lov</h2>
+
+<select id="payment">
+<option value="">Tanlang</option>
+<option value="Naqd">💵 Naqd</option>
+<option value="Click">📲 Click</option>
+<option value="Payme">💳 Payme</option>
+</select>
+
+<button id="payBtn" class="btn pay" style="display:none" onclick="pay()">
+💳 To‘lash
+</button>
+
+<div id="receiptBox" style="display:none">
+<label style="font-size:14px;color:#aaa">🧾 To‘lov cheki (rasm)</label>
+<input type="file" id="receipt" accept="image/*">
+</div>
+<h2 style="color: #f7c600;">☺️Ism📞No'mer</h2>
+<input id="customerName" placeholder="Ismingiz">
+<input id="phone" placeholder="Telefon">
+
+<button class="btn secondary" onclick="getLoc()">📍 Lokatsiya qo‘shish</button>
+<button class="btn primary" onclick="send()">📤 Telegramga yuborish</button>
+</div>
+
+</div>
+
+<footer>© 2026 Smash1 Burger Premium</footer>
+
+<script>
+const prices={
+  chiz:30000,
+  hotdog:25000,
+  pizza:65000,
+  sushi:45000,
+  vafli:22000,
+  lavash:32000,
+  mojito:18000,
+  cola:10000
+};
+
+let loc="";
+
+function setPrice(id,val){
+  prices[id]=+val;
+  document.getElementById("price-"+id).innerText=(+val).toLocaleString("uz-UZ");
+  calc();
+}
+
+function q(id,d){
+  const el=document.getElementById(id);
+  el.innerText=Math.max(0,+el.innerText+d);
+  calc();
+}
+
+function calc(){
+  let t=0;
+  for(let k in prices){
+    t+=prices[k]*+document.getElementById(k).innerText;
+  }
+  total.innerText=t.toLocaleString("uz-UZ");
+  return t;
+}
+
+payment.onchange=()=>{
+  if(payment.value==="Click"||payment.value==="Payme"){
+    payBtn.style.display="block";
+    receiptBox.style.display="block";
+  }else{
+    payBtn.style.display="none";
+    receiptBox.style.display="none";
+    receipt.value="";
+  }
+};
+
+function pay(){
+  if(calc()<=0){
+    alert("Avval ovqat tanlang");
+    return;
+  }
+
+  if(payment.value==="Click"){
+    // ⚠️ bu vaqtincha, real Click backend bilan bo‘ladi
+    window.open("https://my.click.uz","_blank");
+  }
+
+  if(payment.value==="Payme"){
+    window.open("https://payme.uz/home","_blank");
+  }
+}
+
+function getLoc(){
+  if(!navigator.geolocation){
+    alert("Lokatsiya qo‘llab-quvvatlanmaydi");
+    return;
+  }
+
+  navigator.geolocation.getCurrentPosition(p=>{
+    loc=`📍 https://maps.google.com/?q=${p.coords.latitude},${p.coords.longitude}`;
+    alert("Lokatsiya qo‘shildi");
+  });
+}
+
+function send(){
+  if(!payment.value){
+    alert("To‘lov turini tanlang");
+    return;
+  }
+
+  if((payment.value==="Click"||payment.value==="Payme") && !receipt.files[0]){
+    alert("Chek rasmini yuklang");
+    return;
+  }
+
+ let txt = `🍔 BUYURTMA
+👤 ${document.getElementById("customerName").value}
+📞 ${document.getElementById("phone").value}
+
+`;
+
+
+  for(let k in prices){
+    let c=document.getElementById(k).innerText;
+    if(c>0) txt+=`${k} x${c}\n`;
+  }
+
+  txt+=`
+💰 ${total.innerText} so‘m
+💳 ${payment.value}
+${loc || "📍 Lokatsiya yo‘q"}
+`;
+
+  // ✅ TO‘G‘RI TELEGRAM USERNAME
+  window.open(
+  "https://t.me/shoxjahonibrogimov?text=" + encodeURIComponent(txt)
+);
+
+}
+</script>
+
+
+</body>
+</html>
